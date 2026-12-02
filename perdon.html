@@ -1,0 +1,304 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Felicitaciones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ====== COLORES Y LETRAS: cámbialos aquí y se actualiza todo ====== */
+      :root {
+        --fondo: #12262a; /* fondo detrás del libro */
+        --portada: #1f3a3d; /* color de la portada */
+        --hoja: #f7f9f8; /* color de las páginas */
+        --acento: #f0a92e; /* amarillo de títulos y botón */
+        --rosa: #e86f6f; /* detalles */
+        --texto: #26363a; /* texto normal */
+        --suave: #dde7e4; /* fondo de fotos de prueba */
+        --letra-titulo: "Fraunces", Georgia, serif;
+        --letra-texto: "Figtree", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--fondo);
+        font-family: var(--letra-texto);
+        color: var(--texto);
+        display: grid;
+        place-items: center;
+      }
+
+      .libro {
+        width: min(100vw, 420px);
+        height: min(100dvh, 780px);
+        display: flex;
+        flex-direction: column;
+        padding: max(12px, env(safe-area-inset-top)) 12px
+          max(12px, env(safe-area-inset-bottom));
+      }
+      .paginas {
+        position: relative;
+        flex: 1;
+        perspective: 1800px;
+      }
+
+      /* ====== PÁGINAS ====== */
+      .pagina {
+        position: absolute;
+        inset: 0;
+        background: var(--hoja);
+        border-radius: 4px 16px 16px 4px;
+        padding: 28px 24px;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transform-origin: left center;
+        backface-visibility: hidden;
+        transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+        box-shadow:
+          inset 8px 0 14px -10px rgba(0, 0, 0, 0.25),
+          0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+      .pagina.volteada {
+        transform: rotateY(-180deg);
+      }
+      .pagina > :first-child {
+        margin-top: auto;
+      }
+      .pagina > :last-child {
+        margin-bottom: auto;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--letra-titulo);
+        margin: 0;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: 2.6rem;
+        color: var(--acento);
+      }
+      h2 {
+        font-size: 1.7rem;
+      }
+      p {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+      .pie {
+        font-family: var(--letra-titulo);
+        font-style: italic;
+        text-align: center;
+        font-size: 1rem;
+        color: #587570;
+      }
+
+      /* Portada */
+      .portada {
+        background: var(--portada);
+        color: #fff;
+        text-align: center;
+        align-items: center;
+      }
+      .portada p {
+        color: #cfe0dc;
+      }
+      .portada .sello {
+        font-size: 3rem;
+      }
+
+      /* Fotos: si no encuentra la imagen, muestra un cuadro de prueba */
+      .foto {
+        position: relative;
+        aspect-ratio: 4/5;
+        border-radius: 10px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: repeating-linear-gradient(
+          45deg,
+          var(--suave) 0 10px,
+          #e9f0ee 10px 20px
+        );
+        color: #6b8a85;
+        font-size: 0.9rem;
+      }
+      .foto img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .foto.ancha {
+        aspect-ratio: 4/3;
+      }
+      .dos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .dos .foto {
+        aspect-ratio: 3/4;
+      }
+
+      /* ====== BOTONES ====== */
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+      }
+      button {
+        font: 600 1rem var(--letra-texto);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 20px;
+        cursor: pointer;
+      }
+      #sig {
+        background: var(--acento);
+        color: #2b2100;
+      }
+      #ant {
+        background: transparent;
+        color: #cfe0dc;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      .puntos {
+        display: flex;
+        gap: 6px;
+      }
+      .puntos i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4b6a69;
+      }
+      .puntos i.on {
+        background: var(--acento);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pagina {
+          transition-duration: 0.01s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="libro">
+      <div class="paginas">
+
+        <!-- PÁGINA 2: CARTA -->
+        <section class="pagina">
+          <h2>...</h2>
+          <p>
+                Inicialmente todo estaba hasta lo anterior. Pero esto lo agregue anoche.
+                <br />
+                Abril siento mucho todo lo que paso y que este brava o enojada por
+                ello. Se que no debi arruinar colocando esto al
+                final. De verdad prefiero perder todo en el mundo antes que su amistad. Le pido que me perdone. 
+                No se aleje de mi.
+                <br />
+                No le quiero arruinar su día. Disfrute. Se que debio comprar un vestido muy lindo y estar super bien el día 
+                de hoy.
+                <br />
+                Por favor perdoneme.
+                <br />
+                Usted de verdad significa mucho para mi y no quiero perderla. 
+                <br />
+                no la molesto mas, disfrute su día. o lo que quede de el, no se si sea capaz de enviarle esto. De verdad perdon.
+          </p>
+        </section>
+    </main>
+
+    <script>
+      const paginas = [...document.querySelectorAll(".pagina")];
+      const ant = document.getElementById("ant");
+      const sig = document.getElementById("sig");
+      const puntos = document.querySelector(".puntos");
+      const ultima = paginas.length - 1;
+      let actual = 0;
+
+      paginas.forEach(() => puntos.appendChild(document.createElement("i")));
+
+      function mostrar() {
+        paginas.forEach((p, i) => {
+          p.classList.toggle("volteada", i < actual);
+          p.style.zIndex = paginas.length - i;
+          p.inert = i !== actual;
+        });
+        [...puntos.children].forEach((d, i) =>
+          d.classList.toggle("on", i === actual),
+        );
+        ant.disabled = actual === 0;
+        sig.textContent =
+          actual === 0
+            ? "Abrir"
+            : actual === ultima
+              ? "Volver al inicio"
+              : "Siguiente ›";
+      }
+
+      sig.onclick = () => {
+        actual = actual === ultima ? 0 : actual + 1;
+        mostrar();
+      };
+      ant.onclick = () => {
+        if (actual > 0) {
+          actual--;
+          mostrar();
+        }
+      };
+
+      // Deslizar con el dedo
+      let x0 = null;
+      document.addEventListener(
+        "touchstart",
+        (e) => (x0 = e.touches[0].clientX),
+        { passive: true },
+      );
+      document.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (dx < -50 && actual < ultima) {
+          actual++;
+          mostrar();
+        }
+        if (dx > 50 && actual > 0) {
+          actual--;
+          mostrar();
+        }
+        x0 = null;
+      });
+
+      mostrar();
+    </script>
+  </body>
+</html>
